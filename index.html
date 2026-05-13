@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shanmukha</title>
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=/Kittl_Medusa.svg viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
+
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* === LIGHT MODE (Default) === */
+        :root {
+            --bg-base: #FAFAFA;
+            --text-main: #09090B;
+            --text-muted: #52525B;
+            --accent-orange: #FF5500;
+            
+            --glow-orange: rgba(255, 85, 0, 0.15);
+            --glow-secondary: rgba(0, 0, 0, 0.05);
+            
+            --glass-bg: rgba(255, 255, 255, 0.4);
+            --glass-border: rgba(0, 0, 0, 0.05);
+            --glass-shadow: rgba(0, 0, 0, 0.05);
+            --img-border: #FFFFFF;
+        }
+
+        /* === DARK MODE === */
+        [data-theme="dark"] {
+            --bg-base: #09090B;
+            --text-main: #FFFFFF;
+            --text-muted: #A1A1AA;
+            
+            --glow-orange: rgba(255, 85, 0, 0.35);
+            --glow-secondary: rgba(255, 255, 255, 0.12);
+            
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-shadow: rgba(0, 0, 0, 0.6);
+            --img-border: #27272A;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            /* STRICT NO SCROLLING RULES */
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+
+        /* Ambient Background Glowing Orbs */
+        body::before, body::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -1;
+            animation: pulseGlow 8s infinite alternate ease-in-out;
+            transition: background 0.5s ease;
+        }
+
+        body::before {
+            top: -10%;
+            left: -10%;
+            width: 45vw;
+            height: 45vw;
+            background: radial-gradient(circle, var(--glow-orange) 0%, transparent 70%);
+        }
+
+        body::after {
+            bottom: -20%;
+            right: -10%;
+            width: 55vw;
+            height: 55vw;
+            background: radial-gradient(circle, var(--glow-secondary) 0%, transparent 65%);
+            animation-delay: -4s;
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: scale(1); opacity: 0.7; }
+            100% { transform: scale(1.15); opacity: 1; }
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            background: transparent;
+            border: 1px solid var(--text-main);
+            color: var(--text-main);
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .theme-toggle:hover {
+            background: var(--text-main);
+            color: var(--bg-base);
+        }
+
+        /* Glassmorphism Container */
+        .container {
+            /* Responsive sizing to guarantee it fits the screen */
+            width: 90vw;
+            max-width: 1100px;
+            height: 80vh;
+            max-height: 650px; 
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: 40px;
+            padding: 3rem 4rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            box-shadow: 0 30px 60px var(--glass-shadow);
+            animation: fadeUp 1.2s ease-out;
+            transition: background 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Text Styling */
+        .content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .greeting {
+            color: var(--accent-orange);
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .greeting::before {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background-color: var(--text-main);
+            transition: background-color 0.5s ease;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            /* Scaled down slightly to ensure it doesn't break lines awkwardly */
+            font-size: clamp(2.5rem, 4vw, 4rem); 
+            font-weight: 400;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            color: var(--text-main);
+            transition: color 0.5s ease;
+        }
+
+        h1 span {
+            font-style: italic;
+            color: var(--accent-orange);
+            font-weight: 600;
+        }
+
+        .bio {
+            color: var(--text-muted);
+            font-size: clamp(0.9rem, 1.2vw, 1.1rem);
+            line-height: 1.6;
+            font-weight: 300;
+            max-width: 95%;
+            transition: color 0.5s ease;
+        }
+
+        /* Minimal Social Links */
+        .socials {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 0.9rem;
+            font-weight: 500;
+            position: relative;
+            padding-bottom: 5px;
+            transition: color 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .social-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 1px;
+            background-color: var(--accent-orange);
+            transition: width 0.3s ease;
+        }
+
+        .social-link:hover {
+            color: var(--accent-orange);
+        }
+
+        .social-link:hover::after {
+            width: 100%;
+        }
+
+        /* Image Gallery */
+        .image-gallery {
+            position: relative;
+            height: 100%; /* Takes exactly the height of the container */
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Arch shaped main image */
+        .img-main {
+            width: 85%;
+            height: 90%;
+            object-fit: cover;
+            border-radius: 250px 250px 20px 20px;
+            filter: grayscale(100%) contrast(110%);
+            transition: all 0.6s ease;
+        }
+
+        .img-main:hover {
+            filter: grayscale(0%) contrast(100%);
+            box-shadow: 0 0 40px rgba(255, 85, 0, 0.2);
+        }
+
+        /* Floating secondary image */
+        .img-secondary {
+            position: absolute;
+            bottom: 5%;
+            left: -5%;
+            width: 45%;
+            height: auto;
+            aspect-ratio: 4/5;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 4px solid var(--img-border);
+            box-shadow: 0 20px 40px var(--glass-shadow);
+            animation: float 6s ease-in-out infinite;
+            transition: border-color 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Responsive Design / Tablets & Smaller Laptops */
+        @media (max-width: 950px) {
+            .container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                padding: 2rem;
+                height: 90vh; /* Adjust for stacked layout */
+                max-height: 800px;
+                text-align: center;
+            }
+
+            .content {
+                justify-content: flex-end; /* Push text down slightly */
+            }
+
+            .greeting {
+                justify-content: center;
+            }
+
+            .greeting::before {
+                display: none;
+            }
+
+            .bio {
+                max-width: 100%;
+            }
+
+            .socials {
+                justify-content: center;
+            }
+
+            .image-gallery {
+                height: 40vh; /* Give specific relative height to images on mobile */
+                order: -1;
+            }
+
+            .img-main {
+                height: 100%;
+                width: 60%;
+            }
+
+            .img-secondary {
+                left: 10%;
+                width: 30%;
+                bottom: -5%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" id="themeBtn">
+        <span id="themeIcon">☾</span> <span id="themeText">Dark Mode</span>
+    </button>
+
+    <div class="container">
+        <!-- Left Column: Details & Socials -->
+        <main class="content">
+            <span class="greeting">Portfolio</span>
+            
+            <h1>Shanmukha.<br>A <span>visionary</span>.</h1>
+            
+            <p class="bio">
+                I thrive at the intersection of minimalist design and bold aesthetics. 
+                Focusing on clean lines, high-contrast themes, and intuitive digital experiences.
+                Welcome to my personal space.
+            </p>
+            
+            <div class="socials">
+                <a href="https://gmail.com/" class="social-link">Email</a>
+                <a href="https://linkedin.com/" class="social-link">LinkedIn</a>
+                <a href="https://x.com/" class="social-link">Twitter</a>
+                <a href="https://Instagram.com/" class="social-link">Instagram</a>
+            </div>
+        </main>
+
+        <!-- Right Column: Images -->
+        <aside class="image-gallery">
+            <img src="/1000004639.JPG" alt="Portrait" class="img-main">
+            
+            <img src="/Main.JPG" alt="Candid" class="img-secondary">
+        </aside>
+    </div>
+
+    <!-- JavaScript for Theme Toggling -->
+    <script>
+        const themeBtn = document.getElementById('themeBtn');
+        const themeIcon = document.getElementById('themeIcon');
+        const themeText = document.getElementById('themeText');
+
+        // Check system preference on initial load
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            themeIcon.textContent = '☼';
+            themeText.textContent = 'Light Mode';
+        }
+
+        themeBtn.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            
+            if (currentTheme === 'dark') {
+                document.documentElement.removeAttribute('data-theme');
+                themeIcon.textContent = '☾';
+                themeText.textContent = 'Dark Mode';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                themeIcon.textContent = '☼';
+                themeText.textContent = 'Light Mode';
+            }
+        });
+    </script>
+</body>
+</html>
